@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "Vybe Cabs Driver Allocation API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.4.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"riderId\": \"rider-1\",\n  \"latitude\": 12.9,\n  \"longitude\": 77.5\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/rides",
+          "host": ["http://localhost:3000"],
+          "path": ["rides"]
+        }
+      }
+    },
+    {
+      "name": "Get Nearby Drivers",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/rides/nearby?latitude=12.9&longitude=77.5",
+          "host": ["http://localhost:3000"],
+          "path": ["rides", "nearby"],
+          "query": [
+            { "key": "latitude", "value": "12.9" },
+            { "key": "longitude", "value": "77.5" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Accept Ride",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driverId\": \"driver-1\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/rides/ride-1/accept",
+          "host": ["http://localhost:3000"],
+          "path": ["rides", "ride-1", "accept"]
+        }
+      }
+    },
+    {
+      "name": "Get Ride Notifications",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/rides/ride-1/notifications",
+          "host": ["http://localhost:3000"],
+          "path": ["rides", "ride-1", "notifications"]
+        }
+      }
+    },
+    {
+      "name": "Allocate Ride",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:3000/rides/ride-1/allocate",
+          "host": ["http://localhost:3000"],
+          "path": ["rides", "ride-1", "allocate"]
+        }
+      }
+    }
+  ]
+}
